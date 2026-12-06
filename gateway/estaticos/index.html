@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniChat</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <section id="acceso">
+    <form id="form-acceso">
+      <p class="marca">UniChat</p>
+      <h1>Entra a las salas de estudio</h1>
+      <p class="ayuda">El nombre se registra en ms-usuarios a través del gateway. Si ya existe, la respuesta es 409.</p>
+      <label for="nombre">Nombre de usuario</label>
+      <input id="nombre" name="nombre" maxlength="20" autocomplete="username" required placeholder="Ana">
+      <div class="acciones">
+        <button type="submit">Registrarme</button>
+        <button type="button" id="entrar" class="secundario">Entrar si ya existo</button>
+      </div>
+      <p id="aviso-acceso" class="aviso" role="status"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <header>
+      <div>
+        <p class="marca">UniChat</p>
+        <h1 id="titulo-sala">Elige una sala</h1>
+      </div>
+      <div class="estado-red">
+        <p id="quien"></p>
+        <p id="conexion">Conectando…</p>
+        <button type="button" id="salir" class="secundario">Salir</button>
+      </div>
+    </header>
+    <div class="cuerpo">
+      <aside>
+        <form id="form-sala">
+          <label for="nombre-sala">Nueva sala</label>
+          <div class="fila">
+            <input id="nombre-sala" maxlength="40" placeholder="Parcial de SD" required>
+            <button type="submit">Crear</button>
+          </div>
+        </form>
+        <ul id="salas"></ul>
+      </aside>
+      <section class="chat">
+        <div class="herramientas">
+          <button type="button" id="anteriores" hidden>Cargar mensajes anteriores</button>
+          <label class="check"><input type="checkbox" id="notificar"> Avisar a Telegram</label>
+        </div>
+        <div id="mensajes"></div>
+        <p id="escribiendo"></p>
+        <form id="form-mensaje">
+          <input id="texto" maxlength="500" placeholder="Escribe un mensaje" autocomplete="off" disabled>
+          <button id="enviar" type="submit" disabled>Enviar</button>
+        </form>
+      </section>
+      <aside>
+        <h2>En línea</h2>
+        <p class="ayuda">La clave presence:{usuario} dura 30 s y el cliente la renueva cada 10 s. Al cerrar la pestaña, el nombre sale solo.</p>
+        <ul id="en-linea"></ul>
+      </aside>
+    </div>
+    <footer>
+      <button type="button" id="probar-balanceo">Lanzar 8 peticiones a ms-usuarios</button>
+      <pre id="balanceo">Cada fila muestra el gateway (HAProxy) y la réplica de ms-usuarios.</pre>
+      <p class="enlaces">
+        <a href="http://localhost:8404/stats" target="_blank" rel="noreferrer">Estadísticas HAProxy</a>
+        <a href="http://localhost:8500" target="_blank" rel="noreferrer">Consul</a>
+        <a href="http://localhost:15672" target="_blank" rel="noreferrer">RabbitMQ</a>
+        <a href="http://localhost:8090" target="_blank" rel="noreferrer">Sistema externo</a>
+      </p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

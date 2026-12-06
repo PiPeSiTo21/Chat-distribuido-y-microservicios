@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light;
+  --tinta: #17241e;
+  --papel: #f3f6f3;
+  --panel: #ffffff;
+  --linea: #d7e2da;
+  --marca: #0e6b52;
+  --marca-suave: #e5f4ee;
+  --aviso: #8a341f;
+  --mio: #e7f6ef;
+  font-family: "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papel); color: var(--tinta); }
+button, input { font: inherit; }
+button { background: var(--marca); color: white; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+button.secundario { background: transparent; color: var(--marca); border: 1px solid var(--marca); }
+button:disabled { opacity: 0.55; cursor: default; }
+input { border: 1px solid var(--linea); border-radius: 8px; padding: 8px 10px; width: 100%; background: white; }
+.marca { margin: 0; color: var(--marca); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.78rem; }
+.ayuda { color: #52645b; font-size: 0.9rem; }
+.aviso { min-height: 1.2em; color: var(--aviso); }
+
+#acceso { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+#form-acceso { width: min(440px, 100%); background: var(--panel); border: 1px solid var(--linea); border-radius: 16px; padding: 28px; display: grid; gap: 10px; }
+#form-acceso h1 { margin: 0; font-size: 1.6rem; }
+.acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+
+#app { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
+header, footer { background: var(--panel); border-bottom: 1px solid var(--linea); padding: 14px 20px; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+footer { border-bottom: 0; border-top: 1px solid var(--linea); align-items: stretch; flex-wrap: wrap; }
+header h1 { margin: 0; font-size: 1.25rem; }
+.estado-red { text-align: right; }
+.estado-red p { margin: 0 0 6px; }
+#conexion { color: #52645b; font-size: 0.9rem; }
+
+.cuerpo { display: grid; grid-template-columns: 260px 1fr 240px; min-height: 0; }
+aside, .chat { min-height: 0; }
+aside { background: var(--panel); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+aside:first-child { border-right: 1px solid var(--linea); }
+aside:last-child { border-left: 1px solid var(--linea); }
+aside h2 { margin: 0; font-size: 1rem; }
+.fila { display: flex; gap: 8px; }
+.fila input { flex: 1; }
+
+#salas, #en-linea { list-style: none; margin: 0; padding: 0; overflow: auto; }
+#salas li, #en-linea li { border: 1px solid var(--linea); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+#salas button.sala { width: 100%; text-align: left; background: transparent; color: inherit; border: 0; padding: 0; }
+#salas li.activa { border-color: var(--marca); background: var(--marca-suave); }
+.meta { color: #52645b; font-size: 0.78rem; }
+
+.chat { display: grid; grid-template-rows: auto 1fr auto auto; min-width: 0; }
+.herramientas { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 8px 16px; }
+.check { display: flex; gap: 6px; align-items: center; color: #52645b; font-size: 0.9rem; }
+#mensajes { overflow: auto; padding: 8px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+.burbuja { max-width: min(70%, 520px); background: white; border: 1px solid var(--linea); border-radius: 12px; padding: 8px 10px; }
+.burbuja.mia { align-self: flex-end; background: var(--mio); }
+.burbuja strong { display: block; font-size: 0.85rem; }
+.burbuja .instancia { color: #52645b; font-size: 0.75rem; }
+#escribiendo { min-height: 1.3em; margin: 0 16px; color: #52645b; font-style: italic; }
+#form-mensaje { display: flex; gap: 8px; padding: 0 16px 16px; }
+#texto { flex: 1; }
+
+#balanceo { margin: 0; flex: 1; min-width: 240px; white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; }
+.enlaces { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.enlaces a { color: var(--marca); }
+
+@media (max-width: 900px) {
+  .cuerpo { grid-template-columns: 1fr; }
+  aside:first-child, aside:last-child { border: 0; border-bottom: 1px solid var(--linea); }
+  #salas, #en-linea { max-height: 180px; }
+}

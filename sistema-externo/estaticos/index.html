@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniChat · sistema externo</title>
+  <style>
+    :root { color-scheme: light; --tinta: #1c2b24; --papel: #f4f7f4; --linea: #d5e0d8; --marca: #0f6e56; }
+    body { margin: 0; font-family: "Segoe UI", sans-serif; background: var(--papel); color: var(--tinta); }
+    header { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 20px 28px; background: white; border-bottom: 1px solid var(--linea); }
+    h1 { margin: 0; font-size: 1.25rem; }
+    p { margin: 4px 0 0; color: #52645b; }
+    main { padding: 20px 28px 40px; }
+    table { width: 100%; border-collapse: collapse; background: white; border: 1px solid var(--linea); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linea); vertical-align: top; font-size: 0.92rem; }
+    th { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: #52645b; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; }
+    button { background: var(--marca); color: white; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+    .vacio { padding: 28px; color: #52645b; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Sistema externo</h1>
+      <p id="resumen">Esperando webhooks en POST /webhook. Los eventId repetidos se descartan.</p>
+    </div>
+    <button id="fallar" type="button">Fallar los próximos 2 webhooks</button>
+  </header>
+  <main>
+    <table>
+      <thead>
+        <tr><th>Fecha</th><th>eventId</th><th>Sala</th><th>Usuario</th><th>Texto</th><th>Instancia</th></tr>
+      </thead>
+      <tbody id="cuerpo"></tbody>
+    </table>
+    <p class="vacio" id="vacio">Todavía no llega ningún mensaje.</p>
+  </main>
+  <script>
+    const cuerpo = document.getElementById("cuerpo");
+    const vacio = document.getElementById("vacio");
+    const resumen = document.getElementById("resumen");
+
+    function escapar(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    async function cargar() {
+      const res = await fetch("/eventos");
+      const data = await res.json();
+      const eventos = data.eventos || [];
+      resumen.textContent = eventos.length + " evento(s) guardados · " + (data.descartados || 0) + " duplicado(s) descartados por eventId";
+      vacio.hidden = eventos.length > 0;
+      cuerpo.innerHTML = eventos.map(ev => `<tr>
+        <td>${escapar(new Date(ev.fecha).toLocaleString())}</td>
+        <td><code>${escapar(ev.eventId)}</code></td>
+        <td>${escapar(ev.salaNombre || ev.salaId)}</td>
+        <td>${escapar(ev.usuario)}</td>
+        <td>${escapar(ev.texto)}</td>
+        <td><code>${escapar(ev.instancia)}</code></td>
+      </tr>`).join("");
+    }
+
+    document.getElementById("fallar").onclick = async () => {
+      await fetch("/admin/fallos", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cantidad: 2 }) });
+      resumen.textContent = "Los próximos 2 webhooks responderán 503. El worker reintenta y, si se agotan, el evento va a la DLQ.";
+    };
+
+    cargar();
+    setInterval(cargar, 2000);
+  </script>
+</body>
+</html>
